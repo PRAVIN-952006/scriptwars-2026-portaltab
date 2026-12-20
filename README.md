@@ -1,12 +1,13 @@
 # PortalTab — Cross-Window Physics Handoff Sandbox
 
 **Script Wars 2026 · Task #03**  
-**Live Demo:** *(Deployment URL added right after Vercel deploy)*  
+**Live Demo:** https://scriptwars-2026-portaltab-mu.vercel.app  
 Pure Vanilla HTML5, CSS3, and ES6+ JavaScript — zero frameworks, zero physics libraries, zero external dependencies.
 
 ## Screenshots & Demo Video
 
-- **[Watch Full Walkthrough Demo Video (`screenshots/demo.mp4`)](screenshots/demo.mp4)**
+- **[Watch Full Walkthrough Demo Video (`screenshots/demo.mp4`)](screenshots/demo.mp4)**  
+  *Note: Sorry guys, I couldn't provide you the actual game portal audio in the recording (instead you've got background noise), but there are built-in game sound effects you can verify in one click with `SFX: On` (`M`) — this is due to a small issue on my laptop, hope you enjoy!*
 
 | Dimensional Rift Split-Open Splash | Solo Chamber & Desktop-Aligned Grid |
 | :---: | :---: |
