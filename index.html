@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PortalTab — Cross-Window Physics Handoff Sandbox</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060a14'/%3E%3Cellipse cx='12' cy='16' rx='6' ry='10' fill='none' stroke='%2306b6d4' stroke-width='2.6'/%3E%3Cellipse cx='20' cy='16' rx='6' ry='10' fill='none' stroke='%23f97316' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23f8fafc'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Dimensional Rift Split-Open Entry Splash -->
+  <div id="splashOverlay" class="splash-overlay" role="dialog" aria-modal="true" aria-label="Welcome to PortalTab">
+    <div class="splash-half splash-left" aria-hidden="true"></div>
+    <div class="splash-half splash-right" aria-hidden="true"></div>
+    <div class="splash-seam" aria-hidden="true"></div>
+    <div class="splash-card">
+      <div class="splash-emblem" aria-hidden="true">
+        <svg viewBox="0 0 96 96" width="96" height="96">
+          <defs>
+            <linearGradient id="ringCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#67e8f9"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="ringAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#f97316"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="36" cy="48" rx="18" ry="32" fill="none" stroke="url(#ringCyan)" stroke-width="4.5"/>
+          <ellipse cx="60" cy="48" rx="18" ry="32" fill="none" stroke="url(#ringAmber)" stroke-width="4.5"/>
+          <circle class="emblem-orb" cx="48" cy="48" r="7.5" fill="#f8fafc"/>
+        </svg>
+      </div>
+      <h1 class="splash-title">Portal<span>Tab</span></h1>
+      <p class="splash-tagline">Cross-Window Physics Handoff · BroadcastChannel Mesh · Real-Time Desktop Topology</p>
+      <div class="splash-actions">
+        <button id="btnEnterChamber" class="btn btn-primary btn-lg" type="button">Open Portal Chamber &rarr;</button>
+      </div>
+      <p class="splash-hint">Click anywhere or press <kbd>Enter</kbd> to split the rift</p>
+    </div>
+  </div>
+
+  <!-- Full-Viewport Physics Stage -->
+  <main class="chamber">
+    <canvas id="stageCanvas" class="stage-canvas" aria-label="Cross-window physics canvas"></canvas>
+
+    <!-- Active Portal Edge Glow Overlays (positioned dynamically along exact overlap segments) -->
+    <div id="portalEdgeLeft" class="portal-edge portal-edge-left" hidden>
+      <span class="portal-edge-tag" id="portalTagLeft"></span>
+    </div>
+    <div id="portalEdgeRight" class="portal-edge portal-edge-right" hidden>
+      <span class="portal-edge-tag" id="portalTagRight"></span>
+    </div>
+    <div id="portalEdgeTop" class="portal-edge portal-edge-top" hidden>
+      <span class="portal-edge-tag" id="portalTagTop"></span>
+    </div>
+    <div id="portalEdgeBottom" class="portal-edge portal-edge-bottom" hidden>
+      <span class="portal-edge-tag" id="portalTagBottom"></span>
+    </div>
+
+    <!-- Compact Top HUD -->
+    <header class="hud-top">
+      <div class="hud-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <rect width="32" height="32" rx="7" fill="#09101f"/>
+            <ellipse cx="12" cy="16" rx="5.5" ry="9.5" fill="none" stroke="#06b6d4" stroke-width="2.4"/>
+            <ellipse cx="20" cy="16" rx="5.5" ry="9.5" fill="none" stroke="#f97316" stroke-width="2.4"/>
+            <circle cx="16" cy="16" r="2.8" fill="#f8fafc"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-row">
+            <span class="brand-name">PortalTab</span>
+            <span id="windowIdBadge" class="id-pill">WIN-0000</span>
+          </div>
+          <div class="conn-row">
+            <span id="connDot" class="conn-dot is-solo"></span>
+            <span id="connStatusText" class="conn-text">Solo chamber — open a 2nd window side-by-side</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btnSpawnPeer" class="btn btn-cyan" type="button" title="Launch a companion window positioned side-by-side">
+          + Companion Window
+        </button>
+        <button id="btnResetBall" class="btn btn-amber" type="button" title="Reset / Spawn Ball (R)">
+          Reset / Spawn Ball
+        </button>
+        <button id="btnAddOrb" class="btn" type="button" title="Add another energy orb (+)">
+          + Orb
+        </button>
+        <button id="btnGravity" class="btn" type="button" title="Toggle Zero-G / Gravity (G)">
+          Zero-G
+        </button>
+        <button id="btnSound" class="btn" type="button" title="Toggle Portal Audio (M)">
+          SFX: Off
+        </button>
+        <button id="btnHelp" class="btn btn-icon" type="button" title="Setup Guide & Shortcuts (?)">?</button>
+      </div>
+    </header>
+
+    <!-- Bottom-Left Live Telemetry + Desktop Topology Mini-Map -->
+    <aside class="hud-bottom-left" aria-label="Desktop topology radar and telemetry">
+      <div class="radar-card">
+        <div class="radar-head">
+          <span class="radar-title">Desktop Topology</span>
+          <span id="peerCountPill" class="mini-pill">1 window</span>
+        </div>
+        <canvas id="radarCanvas" width="184" height="104" aria-label="Live desktop window layout map"></canvas>
+        <div class="telemetry-grid">
+          <span id="boundsReadout" class="mono-stat">POS: 0, 0 · 0×0</span>
+          <span id="handoffCounter" class="mono-stat">PORTALS: 0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom-Right Quick Hint Pill -->
+    <div class="hud-bottom-right">
+      <span class="hint-pill">Click &amp; drag anywhere to slingshot · <kbd>R</kbd> Reset · <kbd>G</kbd> Gravity</span>
+    </div>
+  </main>
+
+  <!-- Setup Guide & Keyboard Shortcuts Modal -->
+  <div id="helpModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpModalTitle">PortalTab Guide &amp; Shortcuts</h2>
+        <button id="btnCloseHelp" class="btn btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-intro">
+        Open this same URL in <strong>2 or more browser windows</strong> placed side-by-side (left/right) or stacked (top/bottom), or click <strong>+ Companion Window</strong>. Active shared edges glow Cyan/Orange—flick the orb right through the rift!
+      </p>
+      <div class="shortcut-list">
+        <div class="shortcut-row"><span>Slingshot / Launch Orb</span><span>Click &amp; Drag</span></div>
+        <div class="shortcut-row"><span>Reset / Spawn Ball in this window</span><span><kbd>R</kbd></span></div>
+        <div class="shortcut-row"><span>Add extra Orb (up to 5)</span><span><kbd>+</kbd></span></div>
+        <div class="shortcut-row"><span>Toggle Zero-G / Gravity mode</span><span><kbd>G</kbd></span></div>
+        <div class="shortcut-row"><span>Toggle Synthesized Portal SFX</span><span><kbd>M</kbd></span></div>
+        <div class="shortcut-row"><span>Close Modal</span><span><kbd>Esc</kbd></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="physics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
