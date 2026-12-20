@@ -4,7 +4,9 @@
 **Live Demo:** *(Deployment URL added right after Vercel deploy)*  
 Pure Vanilla HTML5, CSS3, and ES6+ JavaScript — zero frameworks, zero physics libraries, zero external dependencies.
 
-## Screenshots
+## Screenshots & Demo Video
+
+- **[Watch Full Walkthrough Demo Video (`screenshots/demo.mp4`)](screenshots/demo.mp4)**
 
 | Dimensional Rift Split-Open Splash | Solo Chamber & Desktop-Aligned Grid |
 | :---: | :---: |
